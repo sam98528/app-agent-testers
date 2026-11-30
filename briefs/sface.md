@@ -18,9 +18,10 @@ password) made for you, and a `signup_email` for trying the sign-up form.
 - Like more than one video.
 
 ## Part A: how long until the first video plays (do this first)
-Run the cold start helper twice, run numbers 1 and 2:
+Run the cold start helper twice, run numbers 1 and 2. Type the command exactly like this,
+with nothing before it (no `cd`, no `export`, no `VAR=value`), or it is blocked:
 
-`bash scripts/sface/coldstart.sh <android|ios> results/<persona> 1`
+`bash scripts/sface/coldstart.sh android results/<persona> 1` (on iOS: `ios` instead of `android`)
 
 It restarts the app and saves a screenshot about every second for 30 s. Each file name is
 the milliseconds since launch. Do not open all of them: look at a few (around 2, 5, 8, 12,
@@ -45,7 +46,8 @@ by email, which you cannot read: stop at the code screen. Report how clear every
 in your language, and anything that blocked you before that screen.
 
 ## Part D: log in and join the event
-1. Log in with your `account` email and password (email login).
+1. Log in with your `account` email and password (email login). If the app says the email or
+   password is wrong, note it once and continue the event part as a guest.
 2. Finish what the app asks next (profile, favorite groups, guide) as your persona would.
 3. Find FANCAM FESTA (a banner in the Flash tab, or a button above the tab bar) and open it.
 4. Cast one free vote: for an artist, or for a fancam or flash candidate.

@@ -4,15 +4,16 @@
 # Usage: bash scripts/sface/coldstart.sh <android|ios> <out dir> [run number]
 set -uo pipefail
 PLATFORM=$1; OUT=$2; RUN=${3:-1}; DIR="$OUT/coldstart-$RUN"; mkdir -p "$DIR"
+# The Sface app ids are fixed: no environment variable is needed.
+if [ "$PLATFORM" = android ]; then APP_ID=xyz.kiorobo.sface; else APP_ID=xyz.pprk.sface; fi
 now() { python3 -c 'import time; print(int(time.time()*1000))'; }
 if [ "$PLATFORM" = android ]; then
-  : "${APP_ID:?APP_ID missing}"
   adb shell am force-stop "$APP_ID"; sleep 1
   T0=$(now); adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
   while :; do T=$(( $(now) - T0 )); [ "$T" -gt 30000 ] && break
     adb exec-out screencap -p > "$DIR/$(printf '%05d' "$T")ms.png"; sleep 0.7; done
 else
-  : "${UDID:?UDID missing}" "${APP_ID:?APP_ID missing}"
+  : "${UDID:?UDID missing}"
   xcrun simctl terminate "$UDID" "$APP_ID" >/dev/null 2>&1 || true; sleep 1
   T0=$(now); xcrun simctl launch "$UDID" "$APP_ID" >/dev/null
   while :; do T=$(( $(now) - T0 )); [ "$T" -gt 30000 ] && break
