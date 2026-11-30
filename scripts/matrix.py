@@ -5,7 +5,7 @@ import json
 import os
 
 COLOR_FILTERS = ("protanopia", "deuteranopia", "tritanopia")
-NETWORK_CONDITIONS = ("slow", "flaky")
+NETWORK_CONDITIONS = ("slow", "flaky", "far")
 
 platform = os.environ.get("PLATFORM", "android")
 wanted = [p.strip() for p in os.environ.get("PERSONAS", "").split(",") if p.strip()]
